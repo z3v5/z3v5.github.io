@@ -14,6 +14,20 @@
       <div class="desktop-icon-glyph">&#128193;</div>
       <div class="desktop-icon-label">My Posts</div>
     </div>
+    <a class="desktop-icon" id="icon-games" href="games-2026.html" title="Game Zone — My 2026 in Games">
+      <svg width="40" height="40" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+        <circle cx="16" cy="15" r="14" fill="navy" stroke="black"/>
+        <circle cx="15" cy="14" r="12" fill="#0080ff"/>
+        <path fill="#00ff80" d="M7 5h9v4h-4v3H9v4H5V8h2zM11 16h6v2h3v4h-4v4h-3v-6h-2zM21 6h3v4h3v7h-5v-3h-3V9h2z"/>
+        <g stroke="white" fill="none">
+          <ellipse cx="16" cy="15" rx="7" ry="13"/>
+          <path d="M3 15h26M6 7q10 4 20 0M6 23q10-4 20 0M16 2v26"/>
+        </g>
+        <path fill="white" stroke="black" d="M1 20h11v11H1z"/>
+        <path fill="black" d="M3 29v-5h3v-2h4v5l-2-2H6v4z"/>
+      </svg>
+      <div class="desktop-icon-label">Game Zone</div>
+    </a>
 
     <div id="windows-layer"></div>
 
@@ -26,10 +40,25 @@
     <div class="start-menu" id="start-menu" hidden>
       <ul>
         <li id="start-menu-posts">&#128193; My Posts</li>
+        <li><a id="start-menu-games" href="games-2026.html">&#127760; Game Zone</a></li>
         <li><a href="https://github.com/z3v5/z3v5.github.io" target="_blank" rel="noopener">&#128187; View source on GitHub</a></li>
       </ul>
     </div>
   </div>
+
+  <template id="game-browser">
+    <div class="toolbar">
+      <div class="toolbar-buttons">
+        <button type="button" class="home">Home</button>
+        <button type="button" class="refresh">Refresh</button>
+      </div>
+      <div class="address-bar">
+        <span>Address</span>
+        <span class="address-value"><a class="address-text" target="_blank" rel="noopener" title="Open in a new tab"></a></span>
+      </div>
+    </div>
+    <iframe title="Game Zone — My 2026 in Games"></iframe>
+  </template>
 
   <script type="application/json" id="posts-data">
     [

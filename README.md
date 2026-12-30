@@ -8,6 +8,7 @@ viewer, taskbar/Start menu). Posts are served from `_posts/` using GitHub Pages.
 
 - `_posts/` — blog posts (Markdown, one per Hashnode/telegra.ph article migrated into Jekyll).
 - `_layouts/` — `default.html` (desktop shell) and `post.html` (standalone single-post view).
+- `games-2026.html` — standalone gaming recap. Double-click Game Zone on the desktop or select it in Start to open it in the browser window.
 - `assets/css/desktop.css`, `assets/js/desktop.js` — the Win98 desktop/window manager UI.
 - `assets/images/` — post images.
 

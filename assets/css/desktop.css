@@ -35,6 +35,15 @@ body {
   font-size: 12px;
   text-shadow: 1px 1px 1px #000;
 }
+#icon-games {
+  display: block;
+  margin-top: 18px;
+  text-decoration: none;
+}
+#icon-games:focus .desktop-icon-label {
+  background: navy;
+  outline: 1px dotted white;
+}
 
 /* Windows */
 #windows-layer {
@@ -53,12 +62,30 @@ body {
 }
 
 .explorer-window {
-  width: 620px;
+  width: min(620px, 100vw - 128px);
   max-height: 70vh;
 }
 .notepad-window {
   width: 560px;
   max-height: 65vh;
+}
+.browser-window {
+  box-sizing: border-box;
+  width: min(780px, 100vw - 128px);
+  height: min(760px, 100vh - 100px);
+}
+.browser-window .address-bar {
+  min-width: 0;
+}
+.browser-window iframe {
+  flex: 1;
+  min-height: 0;
+  margin: 4px;
+  border: 2px inset silver;
+  background: white;
+}
+#windows-layer:has(.title-bar:active) iframe {
+  pointer-events: none;
 }
 
 .window.maximized {
@@ -315,6 +342,18 @@ body {
 /* Mobile: fixed-width draggable windows don't fit small screens, so pin them
    full-width near the top instead (overrides JS-set inline left/top/width). */
 @media (max-width: 700px) {
+  .desktop-icon {
+    display: inline-block;
+    vertical-align: top;
+  }
+  #icon-games {
+    display: inline-block;
+    margin-top: 0;
+  }
+  .explorer-window:not(.maximized) {
+    top: 82px !important;
+    max-height: calc(100vh - 124px) !important;
+  }
   .desktop {
     padding: 8px;
     padding-bottom: 40px;

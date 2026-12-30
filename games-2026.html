@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Zone :: My 2026 in Games</title>
+<style>
+* { box-sizing: border-box }
+html { background: #000018; color: #fff; font: 17px/1.35 "Times New Roman", serif }
+body {
+  margin: 0; padding: 10px;
+  background-image: radial-gradient(1px 1px at 13px 21px, white 90%, transparent),
+    radial-gradient(1px 1px at 34px 40px, #7698ff 90%, transparent),
+    radial-gradient(1.3px 1.3px at 10px 10px, #ffc6ff 70%, transparent),
+    radial-gradient(1px 1px at 25px 32px, #7676aa 90%, transparent);
+  background-size: 99px 103px, 53px 59px, 131px 89px, 41px 67px;
+}
+main { max-width: 728px; margin: auto }
+a { color: #6ff; text-decoration: underline }
+a:visited { color: #ff99ef }
+a:hover, a:focus-visible { color: #000; background: #ff0 }
+header, footer, nav, .center { text-align: center }
+header { padding: 12px 0 0 }
+.kicker, .small, nav, .top, th, dt, .badge { font: bold 13px/1.55 Verdana, Arial, sans-serif }
+.kicker { color: #6ff; letter-spacing: 3px; text-transform: uppercase }
+h1 { margin: 8px 0 5px; font: italic 900 clamp(33px,8.2vw,66px)/1 "Arial Black",Arial,sans-serif;
+  letter-spacing: -.075em; color: #ffed45; text-shadow: 2px 2px #e74514,4px 4px #950074,6px 6px #481787 }
+.mast { display: flex; align-items: center; justify-content: center; gap: 3% }
+.mast svg { width: 12%; max-width: 82px; transform: rotate(-14deg) }
+.mast svg:last-child { transform: rotate(14deg) }
+.year { font: bold italic 22px Georgia,serif; color: #fff; margin: 6px 0 14px }
+.year b, .stars { color: #ffea36; letter-spacing: 2px }
+nav { background: #c0c0c0; border: 3px outset #eee; display: flex; flex-wrap: wrap }
+nav a, nav a:visited { flex: 1 0 auto; padding: 4px 9px; color: #000080; border: 2px outset #ddd }
+nav a:active { border-style: inset }
+.rainbow { height: 4px; margin: 12px 0; background: linear-gradient(90deg,#f33,#ff0,#0f7,#0ef,#65f,#f3a,#f33) }
+section { margin: 20px 0; background: #090938; border: 3px ridge #8787cb; scroll-margin: 7px }
+h2 { margin: 0; padding: 5px 10px; background: linear-gradient(90deg,#000080,#235db4);
+  border-bottom: 2px ridge #88aadd; font: bold 17px/1.25 Arial,sans-serif; color: white }
+h2::before { content: "◆ "; color: #ffea36 }
+h3 { margin: 10px 0 5px; font-size: 21px; color: #ffed52 }
+p { margin: 9px 0 }
+.inner { padding: 6px 14px 10px }
+.top { display: block; text-align: right; margin: 7px 0 0 }
+.top a { font-size: 12px }
+dl { display: grid; grid-template-columns: repeat(3,1fr); margin: 15px 0 0 }
+dl div { display: flex; flex-direction: column }
+dl div + div { border-left: 2px ridge #8888bd }
+dt { color: #bdbdff; font-size: 12px; order: 1 }
+dd { margin: 0; font: bold clamp(23px,5vw,36px)/1.2 "Courier New",monospace; color: #70ff75 }
+img { width: 100%; height: auto; display: block; background: #151555; font: 12px Arial,sans-serif }
+.feature { display: flow-root; padding: 14px }
+.feature img { float: left; width: 31%; max-width: 186px; margin: 0 16px 6px 0; border: 4px ridge silver }
+.feature h3 { font: bold italic 30px/1.05 Georgia,serif; margin: 3px 0 }
+.feature h3::after { content: " HOT! "; display: inline-block; margin-left: 9px; padding: 2px 5px;
+  background: #ff0; color: #b00; font: italic 900 13px Arial; transform: rotate(-9deg) }
+.small { font-size: 12px; color: #6ff }
+strong { color: #ffed52 }
+.strip,.shelf { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; margin: 12px 0 }
+.shelf { grid-template-columns: repeat(8,1fr) }
+summary { cursor: pointer; color: #6ff; text-decoration: underline }
+details ol { columns: 2; column-gap: 2.5em; padding-left: 2em; font: 14px/1.4 Arial,sans-serif }
+details li { break-inside: avoid; margin-bottom: 5px }
+details li::marker { color: #ffed52 }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font: 15px/1.3 Arial,sans-serif }
+th,td { padding: 4px 7px; text-align: right; border: 1px solid #626296 }
+th { background: #c0c0c0; color: #000 }
+tr:nth-child(even) { background: #17174b }
+td:not(:first-child) { font: bold 15px "Courier New",monospace; color: #75ff94 }
+th:first-child,td:first-child { text-align: left }
+.bars,.months { padding: 0; list-style: none; font: bold 14px Arial,sans-serif; margin: 14px 0 }
+.bars li { display: grid; grid-template-columns: 34% 1fr 26px; gap: 5px; align-items: center; margin: 6px 0 }
+.bars span { background: #03031d; border: 2px inset #8585af }
+.bars i,.months i { display: block; height: 12px; background: repeating-linear-gradient(90deg,#44f3ff 0 7px,#103281 7px 9px) }
+.bars b { color: #ff0; text-align: right }
+.months { display: grid; grid-template-columns: repeat(12,1fr); align-items: end; font-size: 12px; text-align: center }
+.months i { margin: 4px auto; width: 65%; background: repeating-linear-gradient(#7fff46 0 4px,#193772 4px 6px) }
+.ticker { display: inline-block; padding: 1px 5px; font: bold 18px "Courier New",monospace;
+  color: #7fff46; background: black; border: 2px inset silver; letter-spacing: 3px }
+.badge { display: inline-block; padding: 3px 7px; margin: 4px 1px; border: 2px outset #aaa; background: #000080; color: white; font-size: 11px }
+footer { padding-bottom: 20px }
+@media (max-width: 550px) {
+  nav { display: grid; grid-template-columns: repeat(3,1fr) }
+  nav a { font-size: 12px; padding: 6px 1px }
+  details ol { columns: 1 }
+}
+@media (max-width: 470px) {
+  body { padding: 6px } .inner,.feature { padding: 7px }
+  .kicker { letter-spacing: 1px } .year { font-size: 18px }
+  .feature h3 { font-size: 23px }
+  dt,.months { font-size: 10px } .shelf { grid-template-columns: repeat(5,1fr) }
+  .strip,.shelf { gap: 3px } .bars { font-size: 12px }
+}
+</style>
+</head>
+<body id="top">
+<main>
+<header>
+  <div class="kicker">★ Welcome to my... ★</div>
+  <div class="mast">
+    <svg viewBox="0 0 32 20" aria-hidden="true" shape-rendering="crispEdges">
+      <g id="pad">
+        <path fill="#000" d="M4 1h24v2h2v3h2v11h-2v2h-7v-2h-3v-2h-8v2H9v2H2v-2H0V6h2V3h2z"/>
+        <path fill="#aaa" d="M4 2h24v2h2v3h1v9h-2v2h-5v-2h-3v-2H11v2H8v2H3v-2H1V7h1V4h2z"/>
+        <path fill="#eee" d="M4 2h24v2H4zM2 4h2v3H2zM1 7h2v8H1z"/>
+        <path fill="#111" d="M6 5h3v3h3v3H9v3H6v-3H3V8h3zM13 10h3v2h-3zM17 10h3v2h-3z"/>
+        <path fill="#90004d" d="M22 9h4v4h-4zM26 5h4v4h-4z"/>
+        <path fill="#ff4066" d="M22 9h3v3h-3zM26 5h3v3h-3z"/>
+      </g>
+    </svg>
+    <h1>GAME ZONE</h1>
+    <svg viewBox="0 0 32 20" aria-hidden="true" shape-rendering="crispEdges"><use href="#pad"/></svg>
+  </div>
+  <div class="year"><b>★</b> My 2026 in Games <b>★</b></div>
+  <nav aria-label="Jump to section">
+    <a href="#time">Playtime</a><a href="#favorites">Favorites</a><a href="#genres">Genres</a>
+    <a href="#hardware">Hardware</a><a href="#diary">Diary</a><a href="#shelf">All 40 games</a>
+  </nav>
+  <dl>
+    <div><dt>games</dt><dd>40</dd></div>
+    <div><dt>days played</dt><dd>316</dd></div>
+    <div><dt>hours : minutes</dt><dd>403:06</dd></div>
+  </dl>
+  <div class="rainbow"></div>
+</header>
+<section>
+  <h2>Most time spent in a parallel universe</h2>
+  <div class="feature">
+    <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coclf1.jpg" alt="Persona 5 Royal" width="264" height="352">
+    <h3>Persona 5 Royal</h3>
+    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+    <p class="small">Nintendo Switch &nbsp; / &nbsp; 112 h 26 min</p>
+    <p><strong>104 days in Tokyo.</strong> I spent 31 straight days with the Phantom Thieves over the summer, took a break, then came back for another 73 in a row.</p>
+    <p>Persona asks you to manage a calendar. Apparently I gave it mine.</p>
+  </div>
+</section>
+<section id="time">
+  <h2>Where did the time go?</h2>
+  <div class="inner">
+    <p>I clocked <strong>16 days, 19 hours and 6 minutes</strong> across the 13 games I timed.</p>
+    <table>
+      <thead><tr><th>Game</th><th>HH:MM</th></tr></thead>
+      <tbody>
+        <tr><td>Persona 5 Royal</td><td>112:26</td></tr>
+        <tr><td>Bravely Default II</td><td>50:07</td></tr>
+        <tr><td>Shin Megami Tensei IV</td><td>39:46</td></tr>
+        <tr><td>Shin Megami Tensei IV: Apocalypse</td><td>38:15</td></tr>
+        <tr><td>Final Fantasy VI</td><td>36:15</td></tr>
+        <tr><td>Nine Hours, Nine Persons, Nine Doors</td><td>35:36</td></tr>
+        <tr><td>Sea of Stars</td><td>22:42</td></tr>
+        <tr><td>Raidou Remastered: The Mystery of the Soulless Army</td><td>20:28</td></tr>
+        <tr><td>The Legend of Zelda: Phantom Hourglass</td><td>20:01</td></tr>
+        <tr><td>Mario vs. Donkey Kong</td><td>8:02</td></tr>
+        <tr><td>Gravity Rush</td><td>7:49</td></tr>
+        <tr><td>Heave Ho 2</td><td>7:11</td></tr>
+        <tr><td>Heave Ho</td><td>4:28</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Atlus vs. everyone else:</strong> Persona, both Shin Megami Tensei IV games and Raidou took 210:55. The other nine games combined? 192:11.</p>
+    <div class="top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+<section id="favorites">
+  <h2>My five-star club</h2>
+  <div class="inner">
+    <div class="strip">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaam1.jpg" alt="Tiny Bookshop" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1n26.jpg" alt="Shin Megami Tensei IV" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cocdlv.jpg" alt="Dave the Diver" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co6xef.jpg" alt="Downtown Nekketsu Koushinkyoku: Soreyuke Daiundoukai" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co6ple.jpg" alt="Final Fantasy VI" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co4hsz.jpg" alt="Nine Hours, Nine Persons, Nine Doors" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coclf1.jpg" alt="Persona 5 Royal" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co45wx.jpg" alt="Heave Ho" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg" alt="The Witcher 3: Wild Hunt" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1t2.jpg" alt="Undertale" width="264" height="352">
+    </div>
+    <p class="center stars">★★★★★</p>
+    <p>Of the 20 games I rated, ten got five stars, seven got four and a half, and three got four.<br>Average: <strong>4.68 out of 5</strong>.</p>
+    <p>I started <em>999</em> in 2024 and <em>Heave Ho</em> in 2025. This year I finished them eight days apart.<br>Five stars for both.</p>
+    <p><strong>It's not a backlog. It's a wine cellar.</strong></p>
+    <div class="top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+<section id="genres">
+  <h2>What did I play?</h2>
+  <div class="inner">
+    <p class="small">Most common Backloggd tags • Games can have more than one.</p>
+    <ul class="bars">
+      <li>Adventure<span><i style="width:100.00%"></i></span><b>24</b></li>
+      <li>RPG<span><i style="width:91.67%"></i></span><b>22</b></li>
+      <li>Puzzle<span><i style="width:45.83%"></i></span><b>11</b></li>
+      <li>Strategy<span><i style="width:41.67%"></i></span><b>10</b></li>
+      <li>Turn-based strategy<span><i style="width:37.50%"></i></span><b>9</b></li>
+      <li>Arcade<span><i style="width:33.33%"></i></span><b>8</b></li>
+      <li>Indie<span><i style="width:29.17%"></i></span><b>7</b></li>
+      <li>Platform<span><i style="width:25.00%"></i></span><b>6</b></li>
+    </ul>
+    <p>Eleven puzzle games, and that doesn't even count figuring out what to play next.</p>
+    <h3>The year of the JRPG</h3>
+    <div class="strip">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1n26.jpg" alt="Shin Megami Tensei IV" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobrao.jpg" alt="Bravely Default II" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co6ple.jpg" alt="Final Fantasy VI" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coclf1.jpg" alt="Persona 5 Royal" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co9l0l.jpg" alt="Raidou Remastered: The Mystery of the Soulless Army" width="264" height="352">
+    </div>
+    <table>
+      <thead><tr><th>JRPGs</th><th>Share</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Games</td><td>33%</td><td>13 of 40</td></tr>
+        <tr><td>Days</td><td>74%</td><td>235 of 316</td></tr>
+        <tr><td>Logged time</td><td>74%</td><td>297:17 of 403:06</td></tr>
+      </tbody>
+    </table>
+    <p>One game in three, but three days out of four. Even without Persona, I played other JRPGs on 134 days.</p>
+    <p>What if I count the Canadian-made <em>Sea of Stars</em> too? <strong>259 days and 319 hours, 59 minutes.</strong> One minute shy of 320 hours!</p>
+    <div class="top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+<section id="hardware">
+  <h2>Eight systems. One clear winner.</h2>
+  <div class="inner">
+    <table>
+      <thead><tr><th>System</th><th>Games</th><th>Days</th></tr></thead>
+      <tbody>
+        <tr><td>Nintendo Switch</td><td>14</td><td>215</td></tr>
+        <tr><td>Nintendo Switch 2</td><td>3</td><td>33</td></tr>
+        <tr><td>Nintendo 3DS</td><td>2</td><td>26</td></tr>
+        <tr><td>Nintendo DS</td><td>6</td><td>26</td></tr>
+        <tr><td>Game Boy Advance</td><td>3</td><td>13</td></tr>
+        <tr><td>PlayStation Vita</td><td>1</td><td>7</td></tr>
+        <tr><td>Super Nintendo</td><td>2</td><td>2</td></tr>
+        <tr><td>Mega Drive</td><td>1</td><td>1</td></tr>
+        <tr><td>Unspecified</td><td>8</td><td>16</td></tr>
+      </tbody>
+    </table>
+    <p>Even if I cross out all 104 Persona days, the original Switch still wins with 111.</p>
+    <h3 class="center">DS &nbsp; 26 : 26 &nbsp; 3DS</h3>
+    <p>Individually, a tie. Together, silver. I played one or the other on 51 days, beating the Switch 2's 33. On one of those days I played both.</p>
+    <h3>41 years apart</h3>
+    <ul class="bars">
+      <li>1980s<span><i style="width:15.38%"></i></span><b>2</b></li>
+      <li>1990s<span><i style="width:38.46%"></i></span><b>5</b></li>
+      <li>2000s<span><i style="width:76.92%"></i></span><b>10</b></li>
+      <li>2010s<span><i style="width:100.00%"></i></span><b>13</b></li>
+      <li>2020s<span><i style="width:76.92%"></i></span><b>10</b></li>
+    </ul>
+    <p>From <em>Balloon Fight</em> (1985) to <em>Heave Ho 2</em> (2026). Four decades of progress and I'm still trying not to fall.</p>
+    <div class="top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+<section id="diary">
+  <h2>Dear diary…</h2>
+  <div class="inner">
+    <h3>316 days with games</h3>
+    <ol class="months" aria-label="Days played by month">
+      <li>19<i style="height:38px"></i>Jan</li><li>18<i style="height:36px"></i>Feb</li><li>30<i style="height:60px"></i>Mar</li><li>30<i style="height:60px"></i>Apr</li><li>31<i style="height:62px"></i>May</li><li>30<i style="height:60px"></i>Jun</li><li>29<i style="height:58px"></i>Jul</li><li>24<i style="height:48px"></i>Aug</li><li>13<i style="height:26px"></i>Sep</li><li>31<i style="height:62px"></i>Oct</li><li>30<i style="height:60px"></i>Nov</li><li>31<i style="height:62px"></i>Dec</li>
+    </ol>
+    <p>Six perfect months: April, May, June, October, November and December. I spent the last 11 days of the year playing <em>Fire Emblem</em>.</p>
+    <p><strong>Longest streak: 127 days</strong> from March 25 to July 29. I played Final Fantasy VI every day in May. From June 15 to July 28, every day had either 999 or Persona 5 Royal in it.</p>
+    <h3>June's side quest: Bomberman</h3>
+    <div class="strip">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2klt.jpg" alt="Super Bomberman R" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co69t1.jpg" alt="Super Bomberman" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co3dch.jpg" alt="Mega Bomberman" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co63go.jpg" alt="Super Bomberman 3" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1oqm.jpg" alt="Bomberman 2" width="264" height="352">
+    </div>
+    <p>On June 3 I finished Final Fantasy VI and fired up Super Bomberman R. Over the next twelve days I tried four more Bomberman games.</p>
+    <p>Five of my eight arcade games. At this point, Bomberman deserves its own genre.</p>
+    <div class="top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+<section id="shelf">
+  <h2>My game shelf • All 40 in diary order</h2>
+  <div class="inner">
+    <div class="shelf">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaam1.jpg" alt="Tiny Bookshop" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1n26.jpg" alt="Shin Megami Tensei IV" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cocdlv.jpg" alt="Dave the Diver" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2ufc.jpg" alt="Shin Megami Tensei IV: Apocalypse" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co3ocu.jpg" alt="The Legend of Zelda: Phantom Hourglass" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co21em.jpg" alt="Pokémon Mystery Dungeon: Red Rescue Team" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co6xef.jpg" alt="Downtown Nekketsu Koushinkyoku: Soreyuke Daiundoukai" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co28ch.jpg" alt="Balloon Fight" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co6ux7.jpg" alt="Mappy-Land" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob0id.jpg" alt="Snufkin: Melody of Moominvalley" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1ziq.jpg" alt="Pokémon FireRed Version" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobrao.jpg" alt="Bravely Default II" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co24l8.jpg" alt="Vaporum" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co8eak.jpg" alt="Mario vs. Donkey Kong" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2dfr.jpg" alt="Aliens: Infestation" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2os3.jpg" alt="Puzzle Quest: Galactrix" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co6c6f.jpg" alt="Captain Toad: Treasure Tracker" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaq5k.jpg" alt="Final Fantasy III" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co6ple.jpg" alt="Final Fantasy VI" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob235.jpg" alt="Ni no Kuni: Wrath of the White Witch Remastered" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co2klt.jpg" alt="Super Bomberman R" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co69t1.jpg" alt="Super Bomberman" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co3dch.jpg" alt="Mega Bomberman" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co63go.jpg" alt="Super Bomberman 3" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co4hsz.jpg" alt="Nine Hours, Nine Persons, Nine Doors" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1oqm.jpg" alt="Bomberman 2" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coclf1.jpg" alt="Persona 5 Royal" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co45wx.jpg" alt="Heave Ho" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co9zge.jpg" alt="Suikoden I &amp; II HD Remaster: Gate Rune and Dunan Unification Wars" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co213p.jpg" alt="Mario Kart 8 Deluxe" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co9l0l.jpg" alt="Raidou Remastered: The Mystery of the Soulless Army" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co215b.jpg" alt="Sea of Stars" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg" alt="The Witcher 3: Wild Hunt" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobp5g.jpg" alt="Heave Ho 2" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1qov.jpg" alt="Kirby: Canvas Curse" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co1zio.jpg" alt="Pokémon Pearl Version" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cob1t2.jpg" alt="Undertale" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobblv.jpg" alt="Advance Wars: Days of Ruin" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co5tgy.jpg" alt="Gravity Rush" width="264" height="352">
+      <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/cobbmr.jpg" alt="Fire Emblem" width="264" height="352">
+    </div>
+    <details>
+      <summary>Text mode :: All 40 titles</summary>
+      <ol>
+        <li>Tiny Bookshop</li>
+        <li>Shin Megami Tensei IV</li>
+        <li>Dave the Diver</li>
+        <li>Shin Megami Tensei IV: Apocalypse</li>
+        <li>The Legend of Zelda: Phantom Hourglass</li>
+        <li>Pokémon Mystery Dungeon: Red Rescue Team</li>
+        <li>Downtown Nekketsu Koushinkyoku: Soreyuke Daiundoukai</li>
+        <li>Balloon Fight</li>
+        <li>Mappy-Land</li>
+        <li>Snufkin: Melody of Moominvalley</li>
+        <li>Pokémon FireRed Version</li>
+        <li>Bravely Default II</li>
+        <li>Vaporum</li>
+        <li>Mario vs. Donkey Kong</li>
+        <li>Aliens: Infestation</li>
+        <li>Puzzle Quest: Galactrix</li>
+        <li>Captain Toad: Treasure Tracker</li>
+        <li>Final Fantasy III</li>
+        <li>Final Fantasy VI</li>
+        <li>Ni no Kuni: Wrath of the White Witch Remastered</li>
+        <li>Super Bomberman R</li>
+        <li>Super Bomberman</li>
+        <li>Mega Bomberman</li>
+        <li>Super Bomberman 3</li>
+        <li>Nine Hours, Nine Persons, Nine Doors</li>
+        <li>Bomberman 2</li>
+        <li>Persona 5 Royal</li>
+        <li>Heave Ho</li>
+        <li>Suikoden I &amp; II HD Remaster: Gate Rune and Dunan Unification Wars</li>
+        <li>Mario Kart 8 Deluxe</li>
+        <li>Raidou Remastered: The Mystery of the Soulless Army</li>
+        <li>Sea of Stars</li>
+        <li>The Witcher 3: Wild Hunt</li>
+        <li>Heave Ho 2</li>
+        <li>Kirby: Canvas Curse</li>
+        <li>Pokémon Pearl Version</li>
+        <li>Undertale</li>
+        <li>Advance Wars: Days of Ruin</li>
+        <li>Gravity Rush</li>
+        <li>Fire Emblem</li>
+      </ol>
+    </details>
+    <p>From Tiny Bookshop to Fire Emblem. Sixteen games stayed for just one day. Persona 5 Royal stayed for 104.</p>
+    <p class="center"><strong>“I'll just try it for one evening.”</strong><br>Persona had other plans.</p>
+    <div class="top"><a href="#top">↑ Back to top</a></div>
+  </div>
+</section>
+<footer>
+  <div class="rainbow"></div>
+  <p>Days played: <span class="ticker">000316</span></p>
+  <span class="badge">BEST AT 800 × 600</span> <span class="badge">100% HTML + CSS</span>
+  <p class="small">Diary via <a href="https://backloggd.com/" target="_blank" rel="noopener noreferrer">Backloggd</a> • Covers via IGDB</p>
+</footer>
+</main>
+</body>
+</html>

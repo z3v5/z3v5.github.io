@@ -10,6 +10,7 @@
 
   let zCounter = 10;
   let explorerWindow = null;
+  let browserWindow = null;
   let cascadeOffset = 0;
   const openNotepads = new Map();
 
@@ -157,6 +158,7 @@
     }
 
     const { win, closeBtn } = createWindowShell("explorer-window", "My Posts");
+    win.style.left = "112px";
 
     const menuBar = document.createElement("div");
     menuBar.className = "menu-bar";
@@ -300,11 +302,56 @@
     });
   }
 
+  const gamesIcon = document.getElementById("icon-games");
+
+  function openGames() {
+    if (browserWindow) {
+      browserWindow.classList.remove("minimized");
+      bringToFront(browserWindow);
+      return;
+    }
+
+    const { win, closeBtn } = createWindowShell("browser-window", "Game Zone - Internet Explorer");
+    browserWindow = win;
+    win.style.left = "112px";
+    win.style.top = "24px";
+    win.appendChild(document.getElementById("game-browser").content.cloneNode(true));
+    const frame = win.querySelector("iframe");
+    const address = win.querySelector(".address-text");
+    address.href = gamesIcon.href;
+    address.textContent = gamesIcon.href;
+    frame.src = gamesIcon.href;
+    frame.addEventListener("load", () => {
+      frame.contentWindow.addEventListener("mousedown", () => bringToFront(win));
+    });
+    win.querySelector(".home").addEventListener("click", () => {
+      frame.contentWindow.location.hash = "top";
+      frame.contentWindow.scrollTo(0, 0);
+    });
+    win.querySelector(".refresh").addEventListener("click", () => frame.contentWindow.location.reload());
+    addTaskbarItem("games", "\u{1F310} Game Zone", win);
+    closeBtn.addEventListener("click", () => {
+      closeWindow(win, "games", () => {
+        browserWindow = null;
+      });
+    });
+  }
+
   window.closeStartMenu = function closeStartMenu() {
     startMenu.hidden = true;
   };
 
   document.getElementById("icon-posts").addEventListener("dblclick", openExplorer);
+  gamesIcon.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (e.detail === 0 || e.pointerType === "touch" || e.detail === 2) openGames();
+  });
+  document.getElementById("start-menu-games").addEventListener("click", (e) => {
+    e.preventDefault();
+    openGames();
+    closeStartMenu();
+  });
   document.getElementById("start-menu-posts").addEventListener("click", () => {
     openExplorer();
     closeStartMenu();
