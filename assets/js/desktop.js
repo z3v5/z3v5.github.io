@@ -386,6 +386,4 @@
   }
   updateClock();
   setInterval(updateClock, 30000);
-
-  openExplorer();
 })();
