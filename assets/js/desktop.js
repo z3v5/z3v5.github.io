@@ -15,6 +15,7 @@
   const openNotepads = new Map();
 
   function bringToFront(win) {
+    win.classList.remove("minimized");
     zCounter += 1;
     win.style.zIndex = zCounter;
     document.querySelectorAll(".window .title-bar").forEach((tb) => tb.classList.add("inactive"));
@@ -89,7 +90,6 @@
     btn.dataset.winId = id;
     btn.addEventListener("click", () => {
       if (win.classList.contains("minimized")) {
-        win.classList.remove("minimized");
         bringToFront(win);
       } else if (parseInt(win.style.zIndex || "0", 10) === zCounter) {
         minimizeWindow(win);
@@ -149,6 +149,20 @@
     bringToFront(win);
 
     return { win, closeBtn };
+  }
+
+  function bindDesktopOpen(element, open) {
+    // Some browsers expose pointerType on pointerdown but not on click.
+    let pointerType;
+    element.addEventListener("pointerdown", (e) => {
+      pointerType = e.pointerType;
+    });
+    element.addEventListener("click", (e) => {
+      if (element.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
+      e.preventDefault();
+      const source = e.pointerType || pointerType;
+      if (e.detail === 0 || e.detail === 2 || source === "touch") open();
+    });
   }
 
   window.openExplorer = function openExplorer() {
@@ -211,7 +225,7 @@
           tbody.querySelectorAll("tr").forEach((r) => r.classList.remove("highlighted"));
           row.classList.add("highlighted");
         });
-        row.addEventListener("dblclick", () => openNotepad(post));
+        bindDesktopOpen(row, () => openNotepad(post));
         tbody.appendChild(row);
       });
       statusCount.textContent = `${filtered.length} object(s)`;
@@ -306,7 +320,6 @@
 
   function openGames() {
     if (browserWindow) {
-      browserWindow.classList.remove("minimized");
       bringToFront(browserWindow);
       return;
     }
@@ -341,14 +354,8 @@
     startMenu.hidden = true;
   };
 
-  document.getElementById("icon-posts").addEventListener("dblclick", openExplorer);
-  gamesIcon.addEventListener("click", (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (e.detail === 1 && e.pointerType !== "touch" &&
-        !window.matchMedia("(pointer: coarse), (max-width: 700px)").matches) return;
-    openGames();
-  });
+  bindDesktopOpen(document.getElementById("icon-posts"), openExplorer);
+  bindDesktopOpen(gamesIcon, openGames);
   document.getElementById("start-menu-games").addEventListener("click", (e) => {
     e.preventDefault();
     openGames();
@@ -380,6 +387,5 @@
   updateClock();
   setInterval(updateClock, 30000);
 
-  // auto-open so content is reachable even without double-click (e.g. touch devices)
   openExplorer();
 })();
