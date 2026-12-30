@@ -37,6 +37,7 @@ body {
 }
 #icon-games {
   display: block;
+  touch-action: manipulation;
   margin-top: 18px;
   text-decoration: none;
 }
@@ -342,17 +343,12 @@ body {
 /* Mobile: fixed-width draggable windows don't fit small screens, so pin them
    full-width near the top instead (overrides JS-set inline left/top/width). */
 @media (max-width: 700px) {
-  .desktop-icon {
-    display: inline-block;
-    vertical-align: top;
-  }
   #icon-games {
-    display: inline-block;
-    margin-top: 0;
+    margin-top: 10px;
   }
   .explorer-window:not(.maximized) {
-    top: 82px !important;
-    max-height: calc(100vh - 124px) !important;
+    top: 156px !important;
+    max-height: calc(100vh - 198px) !important;
   }
   .desktop {
     padding: 8px;

@@ -345,7 +345,9 @@
   gamesIcon.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (e.detail === 0 || e.pointerType === "touch" || e.detail === 2) openGames();
+    if (e.detail === 1 && e.pointerType !== "touch" &&
+        !window.matchMedia("(pointer: coarse), (max-width: 700px)").matches) return;
+    openGames();
   });
   document.getElementById("start-menu-games").addEventListener("click", (e) => {
     e.preventDefault();
