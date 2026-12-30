@@ -152,15 +152,16 @@
   }
 
   function bindDesktopOpen(element, open) {
-    // Some browsers expose pointerType on pointerdown but not on click.
+    // WebKit can report a touch as a mouse click after a touch pointerdown.
     let pointerType;
     element.addEventListener("pointerdown", (e) => {
       pointerType = e.pointerType;
     });
     element.addEventListener("click", (e) => {
+      const source = pointerType || e.pointerType;
+      pointerType = undefined;
       if (element.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
-      const source = e.pointerType || pointerType;
       if (e.detail === 0 || e.detail === 2 || source === "touch") open();
     });
   }
